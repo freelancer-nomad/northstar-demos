@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Northstar AI — Intelligent Automation. Real Business Impact. Interactive product demos of AI business automation solutions." />
+<title>Northstar AI — Solutions Catalog</title>
+<meta name="claude:search" content="Northstar AI solutions catalog: a landing page linking interactive product demos of AI business automation — document processing, email automation, customer support, sales lead qualification, and meeting notes — all with fictional sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-50:#eef3ff;--brand-100:#dde6ff;--brand-200:#bccdff;--brand-500:#3f6df0;--brand-600:#2b56d6;--brand-700:#2244ad;
+  --ink:#0b1a2e;
+  --mint-400:#2fd0b5;--mint-600:#0d9480;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;
+  --amber-50:#fffbeb;--amber-600:#d97706;
+  --rose-50:#fff1f2;--rose-700:#be123c;
+  --teal-50:#f0fdfa;--teal-600:#0d9488;--teal-700:#0f766e;
+  --emerald-50:#ecfdf5;--emerald-600:#059669;--emerald-700:#047857;
+  --violet-50:#f5f3ff;--violet-600:#7c3aed;--violet-700:#6d28d9;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-2xl:1.25rem;
+  --shadow-card:0 1px 2px rgba(11,26,46,.04),0 1px 8px rgba(11,26,46,.06);
+  --shadow-pop:0 12px 32px rgba(11,26,46,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Inter",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--slate-50);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--slate-200);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-500),var(--brand-700));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-mark svg{width:19px;height:19px;}
+.topbar nav{display:flex;gap:24px;font-size:14px;font-weight:600;color:var(--slate-600);}
+.topbar nav a:hover{color:var(--ink);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-lg);font-weight:700;font-size:14px;padding:11px 20px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--brand-600);color:#fff;box-shadow:0 1px 2px rgba(43,86,214,.3);}
+.btn-primary:hover{background:var(--brand-700);}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--slate-300);}
+.btn-ghost:hover{background:var(--slate-100);}
+
+/* hero */
+.hero{padding:76px 0 56px;text-align:center;background:linear-gradient(180deg,#fff 0%,var(--slate-50) 100%);}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-50);color:var(--brand-700);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;margin-bottom:22px;}
+.hero h1{font-size:50px;line-height:1.08;letter-spacing:-.02em;margin:0 auto 20px;font-weight:800;max-width:760px;}
+.hero h1 .grad{color:var(--brand-600);}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--slate-600);max-width:620px;margin:0 auto 32px;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.stat-strip{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;}
+.stat-strip .s{text-align:center;}
+.stat-strip .n{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.stat-strip .l{font-size:13px;color:var(--slate-500);font-weight:600;margin-top:2px;}
+
+section{padding:64px 0;}
+.section-head{text-align:center;max-width:640px;margin:0 auto 42px;}
+.section-head .eyebrow{color:var(--brand-600);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.section-head h2{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;}
+.section-head p{color:var(--slate-600);font-size:16px;line-height:1.6;margin:0;}
+
+/* catalog grid */
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media (max-width:980px){.catalog-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:660px){.catalog-grid{grid-template-columns:1fr;}}
+.sol-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;position:relative;}
+.sol-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-pop);}
+.sol-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.sol-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.sol-icon svg{width:22px;height:22px;}
+.status-chip{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;}
+.status-live{background:var(--emerald-50);color:var(--emerald-700);}
+.status-soon{background:var(--slate-100);color:var(--slate-500);}
+.sol-card h3{font-size:17.5px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em;}
+.sol-card p{font-size:14px;color:var(--slate-600);line-height:1.6;margin:0 0 18px;flex:1;}
+.sol-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.sol-tag{font-size:11px;font-weight:700;background:var(--slate-100);color:var(--slate-600);padding:4px 9px;border-radius:999px;}
+.sol-actions{display:flex;gap:10px;}
+.sol-actions .btn{flex:1;font-size:13px;padding:10px 14px;}
+.icn-brand{background:var(--brand-50);color:var(--brand-600);}
+.icn-violet{background:var(--violet-50);color:var(--violet-600);}
+.icn-teal{background:var(--teal-50);color:var(--teal-700);}
+.icn-amber{background:var(--amber-50);color:var(--amber-600);}
+.icn-rose{background:var(--rose-50);color:var(--rose-700);}
+.icn-emerald{background:var(--emerald-50);color:var(--emerald-700);}
+
+/* why / benefits */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media (max-width:900px){.cards4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.cards4{grid-template-columns:1fr;}}
+.benefit-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:22px;text-align:center;box-shadow:var(--shadow-card);}
+.benefit-card .ic{width:40px;height:40px;border-radius:10px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;}
+.benefit-card .ic svg{width:20px;height:20px;}
+.benefit-card h3{font-size:15px;font-weight:700;margin:0 0 6px;}
+.benefit-card p{font-size:13px;color:var(--slate-600);line-height:1.55;margin:0;}
+
+.industries{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.industry-chip{background:#fff;border:1px solid var(--slate-200);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;color:var(--slate-700);box-shadow:var(--shadow-card);}
+
+/* contact / CTA */
+.cta-band{background:var(--ink);border-radius:var(--radius-2xl);padding:56px 40px;text-align:center;}
+.cta-band h2{color:#fff;font-size:30px;font-weight:800;margin:0 0 12px;letter-spacing:-.01em;}
+.cta-band p{color:var(--slate-300);font-size:16px;margin:0 0 28px;max-width:520px;margin-left:auto;margin-right:auto;}
+.cta-band .hero-cta{margin-bottom:0;}
+.btn-on-dark{background:#fff;color:var(--ink);}
+.btn-on-dark:hover{background:var(--slate-200);}
+.btn-ghost-dark{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.08);}
+
+footer{padding:40px 0 56px;text-align:center;color:var(--slate-400);font-size:13px;}
+footer .fbrand{font-weight:700;color:var(--slate-600);margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 7.2L21 12l-6.8 2.8L12 22l-2.2-7.2L3 12l6.8-2.8L12 2z" fill="#fff"/></svg></span>
+      Northstar AI
+    </a>
+    <nav>
+      <a href="#solutions">Solutions</a>
+      <a href="#benefits">Why Northstar</a>
+      <a href="#industries">Industries</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Intelligent Automation. Real Business Impact.
+    </div>
+    <h1>AI automation your business can <span class="grad">see and feel.</span></h1>
+    <p class="lead">Five interactive product demos showing exactly what AI automation can do for your business — documents, email, support, sales and meetings. No install, no signup, fictional sample data throughout.</p>
+    <div class="hero-cta">
+      <a href="#solutions" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        Explore Live Demo
+      </a>
+      <a href="#contact" class="btn btn-ghost">Discuss Your AI Automation Requirements</a>
+    </div>
+    <div class="stat-strip">
+      <div class="s"><div class="n">5</div><div class="l">Interactive demos</div></div>
+      <div class="s"><div class="n">100%</div><div class="l">Runs in your browser</div></div>
+      <div class="s"><div class="n">0</div><div class="l">Sign-ups required</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Solutions catalog</div>
+      <h2>Pick a workflow. See it work.</h2>
+      <p>Each demo is a self-contained, interactive product prototype built with realistic fictional data — click through dashboards, approvals and reports exactly as your team would.</p>
+    </div>
+    <div class="catalog-grid">
+
+      <div class="sol-card">
+        <div class="top-row">
+          <div class="sol-icon icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6M9 9h1"/></svg></div>
+          <span class="status-chip status-live">Live demo</span>
+        </div>
+        <h3>Intelligent Document Processing</h3>
+        <p>AI reads invoices, purchase orders and receipts, extracts every field, and routes them for human approval.</p>
+        <div class="sol-tags"><span class="sol-tag">Finance</span><span class="sol-tag">Operations</span><span class="sol-tag">Document AI</span></div>
+        <div class="sol-actions">
+          <a href="documents/index.html" class="btn btn-primary">Explore Demo</a>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <div class="top-row">
+          <div class="sol-icon icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v13H7l-3 3z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <span class="status-chip status-live">Live demo</span>
+        </div>
+        <h3>Email &amp; Workflow Automation</h3>
+        <p>AI agents classify every inbound email, extract the details, and draft replies for human approval — nothing sent without sign-off.</p>
+        <div class="sol-tags"><span class="sol-tag">Customer Ops</span><span class="sol-tag">Agentic AI</span></div>
+        <div class="sol-actions">
+          <a href="email/index.html" class="btn btn-primary">Explore Demo</a>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <div class="top-row">
+          <div class="sol-icon icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+          <span class="status-chip status-live">Live demo</span>
+        </div>
+        <h3>Customer Support Assistant</h3>
+        <p>A RAG-powered agent answers customer questions instantly from your docs, with sources cited and a human in the loop.</p>
+        <div class="sol-tags"><span class="sol-tag">Support</span><span class="sol-tag">RAG / Knowledge Base</span></div>
+        <div class="sol-actions">
+          <a href="support/index.html" class="btn btn-primary">Explore Demo</a>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <div class="top-row">
+          <div class="sol-icon icn-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <span class="status-chip status-live">Live demo</span>
+        </div>
+        <h3>Sales Lead Qualification</h3>
+        <p>AI agents enrich, score and route every inbound lead to the right rep — with the full reasoning visible before outreach.</p>
+        <div class="sol-tags"><span class="sol-tag">Sales</span><span class="sol-tag">CRM Enrichment</span></div>
+        <div class="sol-actions">
+          <a href="sales/index.html" class="btn btn-primary">Explore Demo</a>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <div class="top-row">
+          <div class="sol-icon icn-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg></div>
+          <span class="status-chip status-live">Live demo</span>
+        </div>
+        <h3>Meeting Notes &amp; Action Items</h3>
+        <p>AI transcribes calls, summarises decisions, and extracts action items with owners and due dates — synced to your tools.</p>
+        <div class="sol-tags"><span class="sol-tag">Productivity</span><span class="sol-tag">Voice-to-Insights</span></div>
+        <div class="sol-actions">
+          <a href="meetings/index.html" class="btn btn-primary">Explore Demo</a>
+        </div>
+      </div>
+
+      <div class="sol-card" style="border-style:dashed;align-items:center;justify-content:center;text-align:center;">
+        <div class="sol-icon icn-emerald" style="margin:0 auto 16px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3>Have a workflow in mind?</h3>
+        <p>If you don't see your exact use case, Northstar AI can design and build a custom automation demo for your business.</p>
+        <div class="sol-actions">
+          <a href="#contact" class="btn btn-ghost">Discuss Your Requirements</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Northstar</div>
+      <h2>Built to be understood in 30 seconds</h2>
+      <p>Every demo follows the same principle: show real business value, keep a human in control, and never require a single line of setup.</p>
+    </div>
+    <div class="cards4">
+      <div class="benefit-card">
+        <div class="ic icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Hours back every week</h3>
+        <p>Automate the repetitive reading, sorting and drafting work your team does today.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="ic icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3>Human stays in control</h3>
+        <p>Every workflow ends with a review or approval step — AI drafts, your team decides.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="ic icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h3>Built on your own data</h3>
+        <p>Every production build is grounded in your documents, inbox and systems — not generic AI.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="ic icn-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <h3>Enterprise-grade by design</h3>
+        <p>Confidence scores, audit trails and approval steps built in from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Industries we build for</h2>
+      <p>These workflows generalise across almost any operations-heavy business.</p>
+    </div>
+    <div class="industries">
+      <span class="industry-chip">Professional Services</span>
+      <span class="industry-chip">E-commerce &amp; Retail</span>
+      <span class="industry-chip">Logistics &amp; Freight</span>
+      <span class="industry-chip">Healthcare Admin</span>
+      <span class="industry-chip">Financial Services</span>
+      <span class="industry-chip">Real Estate</span>
+      <span class="industry-chip">SaaS &amp; Technology</span>
+      <span class="industry-chip">Manufacturing</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Let's automate your business workflows</h2>
+      <p>These demos show the pattern — every real engagement is built around your documents, your inbox and your systems. Let's talk about what's slowing your team down.</p>
+      <div class="hero-cta">
+        <a href="#solutions" class="btn btn-on-dark">Explore Live Demo</a>
+        <a href="mailto:hello@example.com" class="btn btn-ghost-dark">Discuss Your AI Automation Requirements</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Northstar AI</div>
+    Intelligent Automation. Real Business Impact. · All demos use fictional sample data for illustration only.
+  </div>
+</footer>
+
+</body>
+</html>

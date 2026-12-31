@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Intelligent Automation. Real Business Impact." />
+<title>Northstar AI — Sales Lead Qualification</title>
+<meta name="claude:search" content="Northstar AI — Sales Lead Qualification: an interactive product demo of AI agents that enrich, score and route inbound sales leads, with fictional sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-50:#eef3ff;--brand-100:#dde6ff;--brand-200:#bccdff;--brand-500:#3f6df0;--brand-600:#2b56d6;--brand-700:#2244ad;
+  --ink:#0b1a2e;
+  --mint-400:#2fd0b5;--mint-600:#0d9480;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;
+  --amber-50:#fffbeb;--amber-400:#fbbf24;--amber-500:#f59e0b;--amber-600:#d97706;
+  --rose-50:#fff1f2;--rose-200:#fecdd3;--rose-600:#e11d48;--rose-700:#be123c;
+  --teal-50:#f0fdfa;--teal-600:#0d9488;--teal-700:#0f766e;
+  --emerald-50:#ecfdf5;--emerald-600:#059669;--emerald-700:#047857;
+  --violet-50:#f5f3ff;--violet-600:#7c3aed;--violet-700:#6d28d9;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-2xl:1.25rem;
+  --shadow-card:0 1px 2px rgba(11,26,46,.04),0 1px 8px rgba(11,26,46,.06);
+  --shadow-pop:0 12px 32px rgba(11,26,46,.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:"Inter",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--slate-50);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--slate-200);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-500),var(--brand-700));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-mark svg{width:19px;height:19px;}
+.back-link{display:flex;align-items:center;gap:6px;color:var(--slate-600);font-weight:600;font-size:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-lg);font-weight:700;font-size:14px;padding:11px 20px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--brand-600);color:#fff;box-shadow:0 1px 2px rgba(43,86,214,.3);}
+.btn-primary:hover{background:var(--brand-700);}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--slate-300);}
+.btn-ghost:hover{background:var(--slate-100);}
+.btn-sm{padding:7px 13px;font-size:13px;}
+
+.hero{padding:64px 0 32px;background:linear-gradient(180deg,#fff 0%,var(--slate-50) 100%);}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-50);color:var(--brand-700);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;margin-bottom:20px;}
+.hero h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;}
+.hero h1 .grad{color:var(--brand-600);}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--slate-600);max-width:580px;margin:0 0 26px;}
+.hero-cta{display:flex;gap:12px;margin-bottom:26px;}
+.checks{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--slate-600);font-weight:600;}
+.checks span{display:flex;align-items:center;gap:7px;}
+.checks svg{width:16px;height:16px;color:var(--teal-600);flex-shrink:0;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;}.hero h1{font-size:34px;}}
+
+.preview-frame{background:#fff;border-radius:var(--radius-2xl);box-shadow:var(--shadow-pop);border:1px solid var(--slate-200);overflow:hidden;}
+.preview-frame .pf-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--slate-100);}
+.pf-badge{background:var(--amber-50);color:#92400e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;}
+.pf-body{padding:18px;}
+.lead-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--slate-100);}
+.lead-row:last-child{border-bottom:none;}
+.lead-ava{width:34px;height:34px;border-radius:999px;background:var(--brand-100);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.lead-info{flex:1;min-width:0;}
+.lead-info .n{font-weight:700;font-size:13.5px;}
+.lead-info .c{font-size:12px;color:var(--slate-500);}
+.score-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.score-hot{background:var(--rose-50);color:var(--rose-700);}
+.score-warm{background:var(--amber-50);color:#92400e;}
+.score-cold{background:var(--slate-100);color:var(--slate-600);}
+
+section{padding:64px 0;}
+.section-head{text-align:center;max-width:620px;margin:0 auto 42px;}
+.section-head .eyebrow{color:var(--brand-600);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.section-head h2{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;}
+.section-head p{color:var(--slate-600);font-size:16px;line-height:1.6;margin:0;}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media (max-width:860px){.cards3{grid-template-columns:1fr;}}
+.feat-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-card);}
+.feat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.feat-icon svg{width:21px;height:21px;}
+.feat-card h3{font-size:16.5px;font-weight:700;margin:0 0 8px;}
+.feat-card p{font-size:14px;color:var(--slate-600);line-height:1.6;margin:0;}
+.icn-brand{background:var(--brand-50);color:var(--brand-600);}
+.icn-teal{background:var(--teal-50);color:var(--teal-700);}
+.icn-violet{background:var(--violet-50);color:var(--violet-700);}
+.icn-amber{background:var(--amber-50);color:#92400e;}
+.icn-emerald{background:var(--emerald-50);color:var(--emerald-700);}
+.icn-rose{background:var(--rose-50);color:var(--rose-700);}
+
+.cta-band{background:var(--ink);border-radius:var(--radius-2xl);padding:48px;text-align:center;margin:0 24px;}
+.cta-band h2{color:#fff;font-size:28px;font-weight:800;margin:0 0 10px;}
+.cta-band p{color:var(--slate-300);font-size:15px;margin:0 0 24px;}
+
+footer{padding:36px 0 50px;text-align:center;color:var(--slate-400);font-size:13px;}
+footer a{color:var(--slate-500);font-weight:600;}
+
+/* ================= APP ================= */
+#app{display:none;position:fixed;inset:0;background:var(--slate-50);z-index:100;}
+#app.open{display:block;}
+.app-shell{max-width:460px;margin:0 auto;background:var(--slate-50);min-height:100vh;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px var(--slate-200);}
+.app-header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--slate-200);position:sticky;top:0;z-index:5;}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--slate-200);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.icon-btn svg{width:17px;height:17px;color:var(--slate-600);}
+.app-header .titles{flex:1;min-width:0;}
+.app-header h1{font-size:16px;font-weight:700;margin:0;line-height:1.2;}
+.app-header .sub{font-size:12.5px;color:var(--slate-500);margin:2px 0 0;}
+.demo-badge{background:var(--amber-50);color:#92400e;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+
+.app-main{flex:1;overflow-y:auto;padding:18px 18px 90px;}
+.view{display:none;}
+.view.active{display:block;}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.stat-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-card);}
+.stat-card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.stat-card .label{font-size:12.5px;color:var(--slate-500);font-weight:600;}
+.stat-card .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.stat-card .ic svg{width:15px;height:15px;}
+.stat-card .value{font-size:24px;font-weight:800;letter-spacing:-.01em;}
+.stat-card .foot{font-size:11.5px;color:var(--slate-400);margin-top:4px;font-weight:600;}
+
+.panel{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:18px;margin-bottom:16px;}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.panel-head h2{font-size:14.5px;font-weight:700;margin:0;}
+.panel-head .cap{font-size:12px;color:var(--slate-400);font-weight:600;}
+
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%;}
+.bar-col .stack{width:100%;border-radius:4px 4px 0 0;background:var(--brand-600);}
+.bar-col .lbl{font-size:10.5px;color:var(--slate-400);font-weight:600;}
+
+.lead-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--slate-100);cursor:pointer;align-items:center;}
+.lead-item:last-child{border-bottom:none;}
+.lead-item:hover{background:var(--slate-50);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;}
+.avatar{width:36px;height:36px;border-radius:999px;background:var(--brand-100);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.li-meta{flex:1;min-width:0;}
+.li-top{display:flex;justify-content:space-between;gap:8px;align-items:center;}
+.li-name{font-weight:700;font-size:13.5px;}
+.li-co{font-size:12px;color:var(--slate-500);margin-top:1px;}
+.li-src{font-size:10.5px;font-weight:700;color:var(--slate-400);margin-top:5px;text-transform:uppercase;letter-spacing:.03em;}
+
+.btn-block{width:100%;}
+.btn-outline{background:#fff;border:1px solid var(--slate-300);color:var(--ink);}
+.btn-outline:hover{background:var(--slate-100);}
+
+.extract-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.extract-cell .k{font-size:11px;color:var(--slate-400);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+.extract-cell .v{font-size:13.5px;font-weight:700;margin-top:3px;}
+
+.score-ring-wrap{display:flex;align-items:center;gap:16px;margin-bottom:6px;}
+.score-ring{width:72px;height:72px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0;position:relative;}
+.factor-row{margin-bottom:10px;}
+.factor-row .flabel{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px;}
+.factor-bar{height:7px;background:var(--slate-100);border-radius:4px;overflow:hidden;}
+.factor-fill{height:100%;border-radius:4px;background:var(--brand-600);}
+
+.agent-step{display:flex;gap:12px;padding:12px 0;}
+.agent-dot-col{display:flex;flex-direction:column;align-items:center;}
+.agent-dot{width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.agent-dot svg{width:14px;height:14px;}
+.agent-line{width:2px;flex:1;background:var(--slate-200);margin:2px 0;}
+.agent-body{flex:1;padding-bottom:4px;}
+.agent-name{font-weight:700;font-size:13.5px;}
+.agent-desc{font-size:12px;color:var(--slate-500);margin-top:2px;}
+.agent-status{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:5px;display:inline-block;}
+.st-done{background:var(--emerald-50);color:var(--emerald-700);}
+.st-run{background:var(--brand-50);color:var(--brand-700);}
+.st-wait{background:var(--slate-100);color:var(--slate-500);}
+
+.action-row{display:flex;gap:10px;margin-top:12px;}
+.action-row .btn{flex:1;}
+.loading-row{display:flex;align-items:center;gap:10px;color:var(--slate-500);font-size:13px;font-weight:600;padding:20px 0;}
+.spinner{width:16px;height:16px;border-radius:999px;border:2px solid var(--slate-200);border-top-color:var(--brand-600);animation:spin .7s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90%;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px;height:16px;color:var(--mint-400);flex-shrink:0;}
+
+.tabbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--slate-200);display:flex;z-index:5;}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 12px;background:none;border:none;color:var(--slate-400);font-size:11px;font-weight:700;}
+.tab-btn svg{width:20px;height:20px;}
+.tab-btn.active{color:var(--brand-600);}
+.close-app{position:absolute;top:14px;right:14px;z-index:20;}
+.empty-state{text-align:center;padding:50px 20px;color:var(--slate-400);}
+.empty-state p{font-size:13.5px;font-weight:600;}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;}
+.filter-chip{flex-shrink:0;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--slate-200);background:#fff;color:var(--slate-600);}
+.filter-chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--slate-600);margin-bottom:14px;}
+</style>
+</head>
+<body>
+
+<div id="marketing">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 7.2L21 12l-6.8 2.8L12 22l-2.2-7.2L3 12l6.8-2.8L12 2z" fill="#fff"/></svg></span>
+        Northstar AI
+      </a>
+      <a href="../index.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All solutions
+      </a>
+      <button class="btn btn-primary" onclick="openApp()">Explore Live Demo</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          AI Sales Lead Qualification
+        </div>
+        <h1>Every lead scored<br>before your <span class="grad">coffee's cold.</span></h1>
+        <p class="lead">Northstar AI reads every inbound lead, enriches the company and contact data, scores fit and intent, and routes the hot ones straight to the right rep — in seconds.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="openApp()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            Explore Live Demo
+          </button>
+          <a href="../index.html#contact" class="btn btn-ghost">Discuss your requirements</a>
+        </div>
+        <div class="checks">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Enrichment in seconds</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Visible agent workflow</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Nothing to install</span>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="pf-head">
+          <strong style="font-size:13.5px;">New leads today</strong>
+          <span class="pf-badge">Demo · fictional data</span>
+        </div>
+        <div class="pf-body">
+          <div class="lead-row">
+            <div class="lead-ava">DM</div>
+            <div class="lead-info"><div class="n">Dana Marsh — Atlas Freight Co.</div><div class="c">Requested enterprise pricing</div></div>
+            <span class="score-badge score-hot">Hot · 92</span>
+          </div>
+          <div class="lead-row">
+            <div class="lead-ava">RK</div>
+            <div class="lead-info"><div class="n">Ravi Kapoor — Lumen Retail</div><div class="c">Downloaded ROI calculator</div></div>
+            <span class="score-badge score-warm">Warm · 68</span>
+          </div>
+          <div class="lead-row">
+            <div class="lead-ava">JT</div>
+            <div class="lead-info"><div class="n">Jess Tran — personal email</div><div class="c">Newsletter signup</div></div>
+            <span class="score-badge score-cold">Cold · 24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>Six agents, one pipeline, zero delay</h2>
+        <p>From the moment a lead lands to the moment a rep gets notified — every step is automated, visible and reviewable.</p>
+      </div>
+      <div class="cards3">
+        <div class="feat-card">
+          <div class="feat-icon icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Enriches automatically</h3>
+          <p>Company size, industry, funding stage and intent signals are added the moment a lead comes in — no manual research.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Scores fit &amp; intent</h3>
+          <p>A transparent score explains exactly why a lead is hot, warm or cold — so reps trust it and act on it.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Routes to the right rep</h3>
+          <p>High-fit leads are routed and notified instantly; your team reviews the full reasoning before reaching out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Watch a lead move through the pipeline</h2>
+        <p>Open the interactive demo — sample leads, live scoring and the full agent workflow, all in your browser.</p>
+        <button class="btn btn-primary" onclick="openApp()">Explore Live Demo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Northstar AI — Intelligent Automation. Real Business Impact. · <a href="../index.html">All solutions</a></div>
+  </footer>
+</div>
+
+<div id="app">
+  <div class="app-shell">
+    <button class="icon-btn close-app" onclick="closeApp()" title="Close demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="app-header">
+        <button class="icon-btn" onclick="toast('Menu is illustrative in this demo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <div class="titles"><h1>Lead pipeline</h1><p class="sub">Your inbound leads at a glance</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="top"><span class="label">New leads</span><span class="ic icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span></div>
+            <div class="value">386</div><div class="foot">Last 30 days</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">Qualified</span><span class="ic icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span></div>
+            <div class="value">41%</div><div class="foot">Hot + warm</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">Avg. response</span><span class="ic icn-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span></div>
+            <div class="value">3 min</div><div class="foot">Down from 4.2 h</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">Pipeline value</span><span class="ic icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span></div>
+            <div class="value">$482K</div><div class="foot">Scored this month</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Leads captured</h2><span class="cap">Per day, sample week</span></div>
+          <div class="bars" id="chart-sales"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Hot leads waiting</h2><span class="cap" id="hot-count">2</span></div>
+          <div id="dash-pending"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn active" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leads</button>
+        <button class="tab-btn" onclick="showTab('workflow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"/></svg>Workflow</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- LEADS LIST -->
+    <div class="view" id="view-leads">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Leads</h1><p class="sub">Scored automatically</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="filter-row" id="lead-filters"></div>
+        <div class="panel" style="padding:4px 18px;" id="lead-list"></div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leads</button>
+        <button class="tab-btn" onclick="showTab('workflow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"/></svg>Workflow</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- LEAD DETAIL -->
+    <div class="view" id="view-detail">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1 id="detail-name">Lead</h1><p class="sub" id="detail-sub">AI enrichment</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main" id="detail-body"></div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leads</button>
+        <button class="tab-btn" onclick="showTab('workflow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"/></svg>Workflow</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- WORKFLOW -->
+    <div class="view" id="view-workflow">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Agent workflow</h1><p class="sub">How a lead gets qualified</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="panel">
+          <div class="panel-head"><h2>Dana Marsh — Atlas Freight Co.</h2><span class="cap">Live run</span></div>
+          <div id="workflow-steps"></div>
+          <button class="btn btn-primary btn-block" style="margin-top:6px;" onclick="runWorkflow()" id="run-btn">Replay this run</button>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leads</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"/></svg>Workflow</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="view" id="view-reports">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Reports</h1><p class="sub">Pipeline impact</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="top"><span class="label">Conversion rate</span></div><div class="value">18.6%</div><div class="foot">Lead to opportunity</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Time to first touch</span></div><div class="value">3 min</div><div class="foot">vs. 4.2h industry avg</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Rep hours saved</span></div><div class="value">146 h</div><div class="foot">This quarter</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Pipeline generated</span></div><div class="value">$482K</div><div class="foot">Sourced this month</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Lead source mix</h2><span class="cap">Last 30 days</span></div>
+          <div id="src-mix"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leads</button>
+        <button class="tab-btn" onclick="showTab('workflow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"/></svg>Workflow</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const leads = [
+  {id:1, name:"Dana Marsh", initials:"DM", company:"Atlas Freight Co.", source:"Pricing page request", band:"hot", score:92, status:"new",
+    extract:{"Company size":"340 employees","Industry":"Logistics","Funding":"Series C ($48M)","Intent signal":"Visited pricing 4x in 48h"},
+    factors:[{n:"Company fit",v:95},{n:"Engagement",v:90},{n:"Budget signal",v:88},{n:"Timing",v:92}],
+    nextAction:"Route to Enterprise AE — same-day call requested", rep:"Jordan Lee (Enterprise AE)"},
+  {id:2, name:"Ravi Kapoor", initials:"RK", company:"Lumen Retail", source:"ROI calculator download", band:"warm", score:68, status:"new",
+    extract:{"Company size":"85 employees","Industry":"E-commerce","Funding":"Bootstrapped","Intent signal":"Downloaded ROI calculator"},
+    factors:[{n:"Company fit",v:72},{n:"Engagement",v:65},{n:"Budget signal",v:58},{n:"Timing",v:70}],
+    nextAction:"Add to nurture sequence + rep follow-up in 2 days", rep:"Priya Nair (Mid-Market AE)"},
+  {id:3, name:"Sofia Mendes", initials:"SM", company:"Northbridge Partners", source:"Webinar attendee", band:"warm", score:61, status:"contacted",
+    extract:{"Company size":"210 employees","Industry":"Professional Services","Funding":"Private equity backed","Intent signal":"Attended live product webinar"},
+    factors:[{n:"Company fit",v:80},{n:"Engagement",v:55},{n:"Budget signal",v:50},{n:"Timing",v:60}],
+    nextAction:"Send case study, schedule discovery call", rep:"Priya Nair (Mid-Market AE)"},
+  {id:4, name:"Jess Tran", initials:"JT", company:"—", source:"Newsletter signup", band:"cold", score:24, status:"contacted",
+    extract:{"Company size":"Unknown","Industry":"Unknown","Funding":"—","Intent signal":"Newsletter signup only"},
+    factors:[{n:"Company fit",v:20},{n:"Engagement",v:15},{n:"Budget signal",v:10},{n:"Timing",v:30}],
+    nextAction:"Keep in nurture; no rep action needed yet", rep:"Automated nurture"},
+];
+const bandLabel = {hot:["score-hot","Hot"],warm:["score-warm","Warm"],cold:["score-cold","Cold"]};
+let activeFilter = "all";
+
+function leadRow(l){
+  const b = bandLabel[l.band];
+  return `<div class="lead-item" onclick="openLead(${l.id})">
+    <div class="avatar">${l.initials}</div>
+    <div class="li-meta">
+      <div class="li-top"><span class="li-name">${l.name}</span><span class="score-badge ${b[0]}">${b[1]} · ${l.score}</span></div>
+      <div class="li-co">${l.company}</div>
+      <div class="li-src">${l.source}</div>
+    </div>
+  </div>`;
+}
+function renderDash(){
+  const bars = [{d:"Mon",v:48},{d:"Tue",v:62},{d:"Wed",v:55},{d:"Thu",v:71},{d:"Fri",v:58},{d:"Sat",v:21},{d:"Sun",v:17}];
+  const max = 75;
+  document.getElementById('chart-sales').innerHTML = bars.map(b=>{
+    const h = (b.v/max*100);
+    return `<div class="bar-col"><div class="stack" style="height:${h}px"></div><span class="lbl">${b.d}</span></div>`;
+  }).join('');
+  const hot = leads.filter(l=>l.band==='hot' && l.status==='new');
+  document.getElementById('hot-count').textContent = hot.length + ' waiting';
+  document.getElementById('dash-pending').innerHTML = hot.map(l=>leadRow(l)).join('') || '<div class="empty-state"><p>No hot leads waiting</p></div>';
+}
+function renderFilters(){
+  const filters = [["all","All"],["hot","Hot"],["warm","Warm"],["cold","Cold"]];
+  document.getElementById('lead-filters').innerHTML = filters.map(([k,label])=>
+    `<button class="filter-chip ${activeFilter===k?'active':''}" onclick="setFilter('${k}')">${label}</button>`).join('');
+}
+function setFilter(k){ activeFilter = k; renderFilters(); renderLeadList(); }
+function renderLeadList(){
+  const list = activeFilter==='all' ? leads : leads.filter(l=>l.band===activeFilter);
+  document.getElementById('lead-list').innerHTML = list.map(l=>leadRow(l)).join('') || '<div class="empty-state"><p>No leads in this band</p></div>';
+}
+function renderReports(){
+  const srcs = [{n:"Pricing page",v:34,c:"var(--brand-600)"},{n:"Webinar",v:21,c:"var(--teal-600)"},{n:"ROI calculator",v:19,c:"var(--violet-600)"},{n:"Newsletter",v:16,c:"var(--amber-500)"},{n:"Other",v:10,c:"var(--slate-400)"}];
+  document.getElementById('src-mix').innerHTML = srcs.map(s=>`
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px;"><span>${s.n}</span><span>${s.v}%</span></div>
+      <div style="height:7px;background:var(--slate-100);border-radius:4px;overflow:hidden;"><div style="height:100%;width:${s.v*2.8}%;background:${s.c};border-radius:4px;"></div></div>
+    </div>`).join('');
+}
+function scoreColor(score){
+  if(score>=80) return {bg:"var(--rose-50)",fg:"var(--rose-700)"};
+  if(score>=50) return {bg:"var(--amber-50)",fg:"#92400e"};
+  return {bg:"var(--slate-100)",fg:"var(--slate-600)"};
+}
+function openLead(id){
+  const l = leads.find(x=>x.id===id);
+  const b = bandLabel[l.band];
+  const sc = scoreColor(l.score);
+  document.getElementById('detail-name').textContent = l.name;
+  document.getElementById('detail-sub').textContent = l.company + ' · ' + l.source;
+  const extractRows = Object.entries(l.extract).map(([k,v])=>`<div class="extract-cell"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  const factorRows = l.factors.map(f=>`
+    <div class="factor-row">
+      <div class="flabel"><span>${f.n}</span><span>${f.v}</span></div>
+      <div class="factor-bar"><div class="factor-fill" style="width:${f.v}%"></div></div>
+    </div>`).join('');
+  document.getElementById('detail-body').innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>AI-enriched profile</h2><span class="score-badge ${b[0]}">${b[1]}</span></div>
+      <div class="extract-grid">${extractRows}</div>
+    </div>
+    <div class="panel" id="score-panel">
+      <div id="score-loading" class="loading-row"><div class="spinner"></div>Scoring fit and intent…</div>
+      <div id="score-content" style="display:none;">
+        <div class="panel-head"><h2>Lead score</h2><span class="cap">Why this score</span></div>
+        <div class="score-ring-wrap">
+          <div class="score-ring" style="background:${sc.bg};color:${sc.fg};">${l.score}</div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:14px;">${b[1]} lead</div>
+            <div style="font-size:12.5px;color:var(--slate-500);margin-top:2px;">${l.nextAction}</div>
+          </div>
+        </div>
+        ${factorRows}
+        <div class="action-row">
+          <button class="btn btn-outline" onclick="toast('Reassigned — illustrative only in this demo')">Reassign</button>
+          <button class="btn btn-primary" onclick="routeLead(${l.id})">Route to ${l.rep.split(' (')[0]}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  showTab('detail', true);
+  const content = document.getElementById('score-content');
+  const loading = document.getElementById('score-loading');
+  content.style.display='none'; loading.style.display='flex';
+  setTimeout(()=>{ loading.style.display='none'; content.style.display='block'; }, 700);
+}
+function routeLead(id){
+  const l = leads.find(x=>x.id===id);
+  l.status='contacted';
+  toast(`Routed to ${l.rep} — notification sent (demo only)`);
+  setTimeout(()=>showTab('leads'), 500);
+}
+
+const workflowAgents = [
+  {name:"Capture Agent", desc:"Lead received from pricing page form", icon:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'},
+  {name:"Enrichment Agent", desc:"Company size, industry and funding appended", icon:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>'},
+  {name:"Scoring Agent", desc:"Fit and intent scored: 92 / 100 — Hot", icon:'<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>'},
+  {name:"Routing Agent", desc:"Matched to Jordan Lee, Enterprise AE", icon:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'},
+  {name:"Notification Agent", desc:"Slack + email alert sent to rep", icon:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'},
+  {name:"Human Approval", desc:"Rep reviews reasoning before first outreach", icon:'<path d="M20 6L9 17l-5-5"/>'},
+];
+function renderWorkflow(statuses){
+  document.getElementById('workflow-steps').innerHTML = workflowAgents.map((a,i)=>{
+    const st = statuses[i];
+    const stMap = {done:["st-done","Complete"],run:["st-run","Running…"],wait:["st-wait","Waiting"]};
+    const dotBg = st==='done' ? 'var(--emerald-50)' : st==='run' ? 'var(--brand-50)' : 'var(--slate-100)';
+    const dotFg = st==='done' ? 'var(--emerald-700)' : st==='run' ? 'var(--brand-700)' : 'var(--slate-400)';
+    return `<div class="agent-step">
+      <div class="agent-dot-col">
+        <div class="agent-dot" style="background:${dotBg};color:${dotFg};">${st==='done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">'+'<path d="M20 6L9 17l-5-5"/>'+'</svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+a.icon+'</svg>'}</div>
+        ${i<workflowAgents.length-1 ? '<div class="agent-line"></div>' : ''}
+      </div>
+      <div class="agent-body">
+        <div class="agent-name">${a.name}</div>
+        <div class="agent-desc">${a.desc}</div>
+        <span class="agent-status ${stMap[st][0]}">${stMap[st][1]}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function runWorkflow(){
+  const btn = document.getElementById('run-btn');
+  btn.disabled = true; btn.textContent = 'Running…';
+  const n = workflowAgents.length;
+  let statuses = Array(n).fill('wait');
+  renderWorkflow(statuses);
+  let step = 0;
+  function tick(){
+    if(step>0) statuses[step-1]='done';
+    if(step<n){ statuses[step]='run'; renderWorkflow(statuses); step++; setTimeout(tick, 550); }
+    else { statuses[n-1]='done'; renderWorkflow(statuses); btn.disabled=false; btn.textContent='Replay this run'; toast('Workflow complete — rep notified'); }
+  }
+  tick();
+}
+
+function showTab(name, skipHash){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  if(!skipHash){
+    document.querySelectorAll('#view-'+name+' .tabbar .tab-btn').forEach((b,i)=>{
+      const map=['dashboard','leads','workflow','reports'];
+      b.classList.toggle('active', map[i]===name);
+    });
+  }
+  if(name==='dashboard') renderDash();
+  if(name==='leads'){ renderFilters(); renderLeadList(); }
+  if(name==='workflow') runWorkflow();
+  if(name==='reports') renderReports();
+  document.getElementById('app').querySelector('.app-main').scrollTop = 0;
+}
+function openApp(){
+  document.getElementById('app').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderDash();
+}
+function closeApp(){
+  document.getElementById('app').classList.remove('open');
+  document.body.style.overflow='';
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>

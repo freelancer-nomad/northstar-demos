@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Intelligent Automation. Real Business Impact." />
+<title>Northstar AI — Customer Support Assistant</title>
+<meta name="claude:search" content="Northstar AI — Customer Support Assistant: an interactive product demo of an AI knowledge-base support agent with fictional sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-50:#eef3ff;--brand-100:#dde6ff;--brand-200:#bccdff;--brand-500:#3f6df0;--brand-600:#2b56d6;--brand-700:#2244ad;
+  --ink:#0b1a2e;
+  --mint-400:#2fd0b5;--mint-600:#0d9480;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;
+  --amber-50:#fffbeb;--amber-400:#fbbf24;--amber-500:#f59e0b;--amber-600:#d97706;
+  --rose-50:#fff1f2;--rose-200:#fecdd3;--rose-600:#e11d48;--rose-700:#be123c;
+  --teal-50:#f0fdfa;--teal-600:#0d9488;--teal-700:#0f766e;
+  --emerald-50:#ecfdf5;--emerald-600:#059669;--emerald-700:#047857;
+  --violet-50:#f5f3ff;--violet-600:#7c3aed;--violet-700:#6d28d9;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-2xl:1.25rem;
+  --shadow-card:0 1px 2px rgba(11,26,46,.04),0 1px 8px rgba(11,26,46,.06);
+  --shadow-pop:0 12px 32px rgba(11,26,46,.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:"Inter",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--slate-50);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+/* ---------- top nav (marketing) ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--slate-200);}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand-500),var(--brand-700));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-mark svg{width:19px;height:19px;}
+.topbar .links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600;color:var(--slate-600);}
+.back-link{display:flex;align-items:center;gap:6px;color:var(--slate-600);font-weight:600;font-size:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-lg);font-weight:700;font-size:14px;padding:11px 20px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--brand-600);color:#fff;box-shadow:0 1px 2px rgba(43,86,214,.3);}
+.btn-primary:hover{background:var(--brand-700);}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--slate-300);}
+.btn-ghost:hover{background:var(--slate-100);}
+.btn-sm{padding:7px 13px;font-size:13px;}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 32px;background:linear-gradient(180deg,#fff 0%,var(--slate-50) 100%);}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-50);color:var(--brand-700);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;margin-bottom:20px;}
+.hero h1{font-size:46px;line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;}
+.hero h1 .grad{color:var(--brand-600);}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--slate-600);max-width:580px;margin:0 0 26px;}
+.hero-cta{display:flex;gap:12px;margin-bottom:26px;}
+.checks{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--slate-600);font-weight:600;}
+.checks span{display:flex;align-items:center;gap:7px;}
+.checks svg{width:16px;height:16px;color:var(--teal-600);flex-shrink:0;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;}.hero h1{font-size:34px;}}
+
+/* preview card on hero */
+.preview-frame{background:#fff;border-radius:var(--radius-2xl);box-shadow:var(--shadow-pop);border:1px solid var(--slate-200);overflow:hidden;}
+.preview-frame .pf-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--slate-100);}
+.pf-badge{background:var(--amber-50);color:#92400e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;}
+.pf-body{padding:18px;}
+.chat-bubble-user{background:var(--slate-100);border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:13.5px;max-width:84%;margin-left:auto;margin-bottom:12px;}
+.chat-bubble-ai{background:var(--brand-50);border:1px solid var(--brand-100);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13.5px;max-width:92%;margin-bottom:10px;line-height:1.55;}
+.cite-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.cite-chip{font-size:11px;font-weight:700;background:#fff;border:1px solid var(--brand-200);color:var(--brand-700);padding:3px 9px;border-radius:999px;}
+.conf-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--slate-500);font-weight:600;}
+.conf-bar{flex:1;height:6px;background:var(--slate-200);border-radius:4px;overflow:hidden;}
+.conf-fill{height:100%;background:var(--teal-600);border-radius:4px;}
+
+/* ---------- sections ---------- */
+section{padding:64px 0;}
+.section-head{text-align:center;max-width:620px;margin:0 auto 42px;}
+.section-head .eyebrow{color:var(--brand-600);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.section-head h2{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;}
+.section-head p{color:var(--slate-600);font-size:16px;line-height:1.6;margin:0;}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media (max-width:860px){.cards3{grid-template-columns:1fr;}}
+.feat-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-card);}
+.feat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.feat-icon svg{width:21px;height:21px;}
+.feat-card h3{font-size:16.5px;font-weight:700;margin:0 0 8px;}
+.feat-card p{font-size:14px;color:var(--slate-600);line-height:1.6;margin:0;}
+.icn-brand{background:var(--brand-50);color:var(--brand-600);}
+.icn-teal{background:var(--teal-50);color:var(--teal-700);}
+.icn-violet{background:var(--violet-50);color:var(--violet-700);}
+.icn-amber{background:var(--amber-50);color:#92400e;}
+.icn-emerald{background:var(--emerald-50);color:var(--emerald-700);}
+.icn-rose{background:var(--rose-50);color:var(--rose-700);}
+
+.cta-band{background:var(--ink);border-radius:var(--radius-2xl);padding:48px;text-align:center;margin:0 24px;}
+.cta-band h2{color:#fff;font-size:28px;font-weight:800;margin:0 0 10px;}
+.cta-band p{color:var(--slate-300);font-size:15px;margin:0 0 24px;}
+
+footer{padding:36px 0 50px;text-align:center;color:var(--slate-400);font-size:13px;}
+footer a{color:var(--slate-500);font-weight:600;}
+
+/* ================= APP (live demo) ================= */
+#app{display:none;position:fixed;inset:0;background:var(--slate-50);z-index:100;}
+#app.open{display:block;}
+.app-shell{max-width:460px;margin:0 auto;background:var(--slate-50);min-height:100vh;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px var(--slate-200);}
+.app-header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--slate-200);position:sticky;top:0;z-index:5;}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--slate-200);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.icon-btn svg{width:17px;height:17px;color:var(--slate-600);}
+.app-header .titles{flex:1;min-width:0;}
+.app-header h1{font-size:16px;font-weight:700;margin:0;line-height:1.2;}
+.app-header .sub{font-size:12.5px;color:var(--slate-500);margin:2px 0 0;}
+.demo-badge{background:var(--amber-50);color:#92400e;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+
+.app-main{flex:1;overflow-y:auto;padding:18px 18px 90px;}
+.view{display:none;}
+.view.active{display:block;}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.stat-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-card);}
+.stat-card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.stat-card .label{font-size:12.5px;color:var(--slate-500);font-weight:600;}
+.stat-card .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.stat-card .ic svg{width:15px;height:15px;}
+.stat-card .value{font-size:24px;font-weight:800;letter-spacing:-.01em;}
+.stat-card .foot{font-size:11.5px;color:var(--slate-400);margin-top:4px;font-weight:600;}
+
+.panel{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:18px;margin-bottom:16px;}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.panel-head h2{font-size:14.5px;font-weight:700;margin:0;}
+.panel-head .cap{font-size:12px;color:var(--slate-400);font-weight:600;}
+
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%;}
+.bar-col .stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden;}
+.bar-col .seg-a{background:var(--brand-600);}
+.bar-col .seg-b{background:var(--slate-200);}
+.bar-col .lbl{font-size:10.5px;color:var(--slate-400);font-weight:600;}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);font-weight:600;}
+.legend span{display:flex;align-items:center;gap:5px;}
+.dot{width:8px;height:8px;border-radius:999px;}
+
+.conv-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--slate-100);cursor:pointer;align-items:flex-start;}
+.conv-item:last-child{border-bottom:none;}
+.conv-item:hover{background:var(--slate-50);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;}
+.avatar{width:36px;height:36px;border-radius:999px;background:var(--brand-100);color:var(--brand-700);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.conv-meta{flex:1;min-width:0;}
+.conv-top{display:flex;justify-content:space-between;gap:8px;}
+.conv-name{font-weight:700;font-size:13.5px;}
+.conv-time{font-size:11px;color:var(--slate-400);font-weight:600;white-space:nowrap;}
+.conv-prev{font-size:12.5px;color:var(--slate-500);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tag-row{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;}
+.tag-cat{background:var(--brand-50);color:var(--brand-700);}
+.tag-high{background:var(--rose-50);color:var(--rose-700);}
+.tag-med{background:var(--amber-50);color:#92400e;}
+.tag-low{background:var(--slate-100);color:var(--slate-600);}
+.tag-pos{background:var(--emerald-50);color:var(--emerald-700);}
+.tag-neu{background:var(--slate-100);color:var(--slate-600);}
+.tag-neg{background:var(--rose-50);color:var(--rose-700);}
+
+.kb-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--slate-100);}
+.kb-item:last-child{border-bottom:none;}
+.kb-ic{width:36px;height:36px;border-radius:9px;background:var(--slate-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.kb-ic svg{width:17px;height:17px;color:var(--slate-500);}
+.kb-name{font-weight:700;font-size:13.5px;}
+.kb-meta{font-size:11.5px;color:var(--slate-400);font-weight:600;}
+.toggle{width:40px;height:22px;border-radius:999px;background:var(--slate-200);position:relative;flex-shrink:0;border:none;padding:0;}
+.toggle.on{background:var(--teal-600);}
+.toggle .knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:999px;background:#fff;transition:left .15s ease;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.toggle.on .knob{left:20px;}
+
+.btn-block{width:100%;}
+.btn-outline{background:#fff;border:1px solid var(--slate-300);color:var(--ink);}
+.btn-outline:hover{background:var(--slate-100);}
+.btn-danger-outline{background:#fff;border:1px solid var(--rose-200);color:var(--rose-700);}
+.btn-danger-outline:hover{background:var(--rose-50);}
+
+.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--slate-600);margin-bottom:14px;}
+.detail-back svg{width:15px;height:15px;}
+.msg-card{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:var(--radius-md);padding:14px;font-size:13.5px;line-height:1.6;margin-bottom:14px;}
+.extract-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.extract-cell .k{font-size:11px;color:var(--slate-400);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+.extract-cell .v{font-size:13.5px;font-weight:700;margin-top:3px;}
+.ai-reply-box{background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-md);padding:14px;font-size:13.5px;line-height:1.65;margin-bottom:12px;white-space:pre-wrap;}
+textarea.edit-box{width:100%;min-height:150px;border:1px solid var(--slate-300);border-radius:var(--radius-md);padding:12px;font-family:inherit;font-size:13.5px;line-height:1.6;resize:vertical;background:#fff;}
+.action-row{display:flex;gap:10px;margin-top:12px;}
+.action-row .btn{flex:1;}
+
+.loading-row{display:flex;align-items:center;gap:10px;color:var(--slate-500);font-size:13px;font-weight:600;padding:20px 0;}
+.spinner{width:16px;height:16px;border-radius:999px;border:2px solid var(--slate-200);border-top-color:var(--brand-600);animation:spin .7s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90%;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px;height:16px;color:var(--mint-400);flex-shrink:0;}
+
+.tabbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--slate-200);display:flex;z-index:5;}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 12px;background:none;border:none;color:var(--slate-400);font-size:11px;font-weight:700;position:relative;}
+.tab-btn svg{width:20px;height:20px;}
+.tab-btn.active{color:var(--brand-600);}
+.tab-badge{position:absolute;top:4px;right:calc(50% - 20px);background:var(--rose-600);color:#fff;font-size:9px;font-weight:800;min-width:15px;height:15px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+
+.close-app{position:absolute;top:14px;right:14px;z-index:20;}
+.empty-state{text-align:center;padding:50px 20px;color:var(--slate-400);}
+.empty-state svg{width:40px;height:40px;margin-bottom:12px;opacity:.5;}
+.empty-state p{font-size:13.5px;font-weight:600;}
+
+.score-pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;}
+</style>
+</head>
+<body>
+
+<!-- ============ MARKETING PAGE ============ -->
+<div id="marketing">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 7.2L21 12l-6.8 2.8L12 22l-2.2-7.2L3 12l6.8-2.8L12 2z" fill="#fff"/></svg></span>
+        Northstar AI
+      </a>
+      <div class="links">
+        <a href="../index.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          All solutions
+        </a>
+      </div>
+      <button class="btn btn-primary" onclick="openApp()">Explore Live Demo</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          AI Customer Support Assistant
+        </div>
+        <h1>Every question<br>answered <span class="grad">instantly</span>.</h1>
+        <p class="lead">Northstar AI reads your help docs, policies and past tickets, then answers customers in your voice — with sources cited, and a human in the loop before anything tricky goes out.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="openApp()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            Explore Live Demo
+          </button>
+          <a href="../index.html#contact" class="btn btn-ghost">Discuss your requirements</a>
+        </div>
+        <div class="checks">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Answers cited to source</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Human escalation built in</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Nothing to install</span>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="pf-head">
+          <strong style="font-size:13.5px;">Live conversation</strong>
+          <span class="pf-badge">Demo · fictional data</span>
+        </div>
+        <div class="pf-body">
+          <div class="chat-bubble-user">Hi — do you offer refunds after the 30-day window if the item was defective?</div>
+          <div class="chat-bubble-ai">
+            Yes. Defective items are covered by our Extended Warranty Exception, even past the standard 30-day return window — you'll need photos of the defect and your order number to start the claim.
+            <div class="cite-row">
+              <span class="cite-chip">Returns Policy §4.2</span>
+              <span class="cite-chip">Warranty Guide</span>
+            </div>
+            <div class="conf-row"><span>Confidence</span><div class="conf-bar"><div class="conf-fill" style="width:96%"></div></div><span>96%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>From inbound question to approved answer</h2>
+        <p>One grounded knowledge base, one consistent voice, every reply reviewed before it reaches a customer.</p>
+      </div>
+      <div class="cards3">
+        <div class="feat-card">
+          <div class="feat-icon icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg></div>
+          <h3>Grounded in your docs</h3>
+          <p>Northstar AI reads your help centre, policies and past resolved tickets — answers are never invented, always traceable to a source.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <h3>Classifies &amp; prioritises</h3>
+          <p>Every message is tagged by category, sentiment and urgency the moment it arrives, so nothing urgent waits in a queue.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Human stays in control</h3>
+          <p>Your team reviews, edits or regenerates every AI-drafted reply before it's sent — nothing goes out unapproved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>See it answer real support questions</h2>
+        <p>Open the interactive demo — sample conversations, a live knowledge base and the approval workflow, all in your browser.</p>
+        <button class="btn btn-primary" onclick="openApp()">Explore Live Demo</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Northstar AI — Intelligent Automation. Real Business Impact. · <a href="../index.html">All solutions</a></div>
+  </footer>
+</div>
+
+<!-- ============ LIVE APP ============ -->
+<div id="app">
+  <div class="app-shell">
+    <button class="icon-btn close-app" onclick="closeApp()" title="Close demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="app-header">
+        <button class="icon-btn" onclick="toast('Menu is illustrative in this demo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <div class="titles"><h1>Support assistant</h1><p class="sub">Your help desk at a glance</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="top"><span class="label">Conversations</span><span class="ic icn-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span></div>
+            <div class="value">2,418</div><div class="foot">Last 30 days</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">Auto-resolved</span><span class="ic icn-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span></div>
+            <div class="value">81%</div><div class="foot">No human needed</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">Avg. first reply</span><span class="ic icn-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span></div>
+            <div class="value">8 s</div><div class="foot">Simulated processing</div>
+          </div>
+          <div class="stat-card">
+            <div class="top"><span class="label">CSAT score</span><span class="ic icn-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span></div>
+            <div class="value">4.7/5</div><div class="foot">Sample benchmark</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Conversations handled</h2><span class="cap">Per day, sample week</span></div>
+          <div class="bars" id="chart-support"></div>
+          <div class="legend" style="margin-top:10px;">
+            <span><span class="dot" style="background:var(--brand-600)"></span>AI resolved</span>
+            <span><span class="dot" style="background:var(--slate-200)"></span>Escalated</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Needs your review</h2><span class="cap">2 waiting</span></div>
+          <div id="dash-pending"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn active" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('conversations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Conversations <span class="tab-badge" id="badge-conv">2</span></button>
+        <button class="tab-btn" onclick="showTab('kb')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg>Knowledge</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- CONVERSATIONS LIST -->
+    <div class="view" id="view-conversations">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Conversations</h1><p class="sub">Classified automatically</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="panel" style="padding:4px 18px;" id="conv-list"></div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn active" onclick="showTab('conversations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Conversations <span class="tab-badge" id="badge-conv2">2</span></button>
+        <button class="tab-btn" onclick="showTab('kb')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg>Knowledge</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- CONVERSATION DETAIL -->
+    <div class="view" id="view-detail">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('conversations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1 id="detail-name">Conversation</h1><p class="sub" id="detail-sub">AI drafted reply</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main" id="detail-body"></div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Conversations</button>
+        <button class="tab-btn" onclick="showTab('kb')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg>Knowledge</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- KNOWLEDGE BASE -->
+    <div class="view" id="view-kb">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Knowledge base</h1><p class="sub">What the AI is grounded on</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="panel" style="padding:4px 18px;" id="kb-list"></div>
+        <button class="btn btn-outline btn-block" style="margin-top:4px;" onclick="toast('Connect a source — illustrative only in this demo')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          Connect a new source
+        </button>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('conversations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Conversations <span class="tab-badge" id="badge-conv3">2</span></button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg>Knowledge</button>
+        <button class="tab-btn" onclick="showTab('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="view" id="view-reports">
+      <div class="app-header">
+        <button class="icon-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="titles"><h1>Reports</h1><p class="sub">Operational impact</p></div>
+        <span class="demo-badge">Demo · fictional data</span>
+      </div>
+      <div class="app-main">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="top"><span class="label">Resolution rate</span></div><div class="value">94.1%</div><div class="foot">First contact</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Avg. handle time</span></div><div class="value">1.4 min</div><div class="foot">Down from 7.2 min</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Hours saved</span></div><div class="value">312 h</div><div class="foot">This quarter</div></div>
+          <div class="stat-card"><div class="top"><span class="label">Est. savings</span></div><div class="value">$18,900</div><div class="foot">At loaded agent cost</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Category mix</h2><span class="cap">Last 30 days</span></div>
+          <div id="cat-mix"></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="tab-btn" onclick="showTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+        <button class="tab-btn" onclick="showTab('conversations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Conversations <span class="tab-badge" id="badge-conv4">2</span></button>
+        <button class="tab-btn" onclick="showTab('kb')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5H6.5a2.5 2.5 0 00-2.5 2.5z"/></svg>Knowledge</button>
+        <button class="tab-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>Reports</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const conversations = [
+  {id:1, name:"Priya Shah", initials:"PS", preview:"Do you offer refunds after the 30-day window...", time:"2m ago", cat:"Returns", priority:"med", sentiment:"neu", status:"pending",
+    message:"Hi — do you offer refunds after the 30-day window if the item was defective? I bought a blender 6 weeks ago and the motor burned out on the third use.",
+    extract:{"Customer":"Priya Shah","Order ref":"#ORD-88213","Product":"ProBlend 600 Blender","Issue":"Defective after 6 weeks"},
+    reply:"Hi Priya,\n\nThanks for flagging this — I'm sorry the ProBlend 600 let you down. Defective items are covered under our Extended Warranty Exception even past the standard 30-day window.\n\nTo start your claim, could you reply with:\n1. A photo or short video of the issue\n2. Your order number (#ORD-88213 noted)\n\nOnce received, we'll process a replacement or full refund within 2 business days.\n\nBest,\nNorthstar Support",
+    sources:["Returns Policy §4.2","Warranty Guide"], confidence:96},
+  {id:2, name:"Marcus Webb", initials:"MW", preview:"URGENT — my account was charged twice this...", time:"14m ago", cat:"Billing", priority:"high", sentiment:"neg", status:"pending",
+    message:"URGENT — my account was charged twice this month for the Pro plan. I need this fixed today, this is unacceptable and I want a refund immediately.",
+    extract:{"Customer":"Marcus Webb","Account":"acct_7734","Plan":"Pro Monthly","Issue":"Duplicate charge"},
+    reply:"Hi Marcus,\n\nI completely understand the frustration — a duplicate charge on your Pro plan is on us to fix fast. I can see two charges of $79 posted on the 3rd and 4th.\n\nI've flagged this for an immediate refund of the duplicate charge; you should see it back on your card within 3-5 business days, and I'll personally confirm once it's processed.\n\nApologies again for the inconvenience.\n\nBest,\nNorthstar Support",
+    sources:["Billing FAQ","Refund Policy §2.1"], confidence:91},
+  {id:3, name:"Aisha Khan", initials:"AK", preview:"How do I export my data to CSV?", time:"1h ago", cat:"How-to", priority:"low", sentiment:"pos", status:"resolved",
+    message:"How do I export my data to CSV? Want to back it up before the plan renews.",
+    extract:{"Customer":"Aisha Khan","Account":"acct_2210","Request":"CSV export"},
+    reply:"Hi Aisha,\n\nGreat question! You can export all your data at any time:\n\n1. Go to Settings → Data\n2. Click \"Export as CSV\"\n3. You'll get a download link by email within a few minutes\n\nLet us know if you'd like a scheduled automatic export too.\n\nBest,\nNorthstar Support",
+    sources:["Data Export Guide"], confidence:99},
+  {id:4, name:"Tom Reilly", initials:"TR", preview:"Is the Enterprise plan SOC 2 compliant?", time:"3h ago", cat:"Sales", priority:"med", sentiment:"neu", status:"resolved",
+    message:"Is the Enterprise plan SOC 2 compliant? Our procurement team needs this before we can sign.",
+    extract:{"Customer":"Tom Reilly","Company":"Reilly & Vance LLP","Request":"Compliance docs"},
+    reply:"Hi Tom,\n\nYes — the Enterprise plan is SOC 2 Type II certified, with annual third-party audits. I've attached our latest compliance pack, which includes the audit report and our data processing agreement.\n\nHappy to set up a call with our security team if procurement has follow-up questions.\n\nBest,\nNorthstar Support",
+    sources:["Security & Compliance Pack"], confidence:93},
+];
+const kbDocs = [
+  {name:"Returns Policy", meta:"42 pages · updated 3 days ago", on:true},
+  {name:"Warranty Guide", meta:"18 pages · updated 2 weeks ago", on:true},
+  {name:"Billing FAQ", meta:"26 pages · updated 1 week ago", on:true},
+  {name:"Security & Compliance Pack", meta:"64 pages · updated 1 month ago", on:true},
+  {name:"Legacy Product Manuals (2019)", meta:"310 pages · updated 3 years ago", on:false},
+];
+const priorityTag = {high:["tag-high","High"],med:["tag-med","Medium"],low:["tag-low","Low"]};
+const sentimentTag = {pos:["tag-pos","Positive"],neu:["tag-neu","Neutral"],neg:["tag-neg","Negative"]};
+let currentConv = null;
+
+function iconDoc(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';}
+
+function renderDash(){
+  const bars = [
+    {d:"Mon",a:62,b:9},{d:"Tue",a:71,b:11},{d:"Wed",a:58,b:7},{d:"Thu",a:84,b:14},{d:"Fri",a:67,b:8},{d:"Sat",a:33,b:4},{d:"Sun",a:28,b:3}
+  ];
+  const max = 100;
+  document.getElementById('chart-support').innerHTML = bars.map(b=>{
+    const ha=(b.a/max*100), hb=(b.b/max*100);
+    return `<div class="bar-col"><div class="stack" style="height:${ha+hb}px"><div class="seg-b" style="height:${hb*1}px"></div><div class="seg-a" style="height:${ha*1}px"></div></div><span class="lbl">${b.d}</span></div>`;
+  }).join('');
+  const pending = conversations.filter(c=>c.status==='pending');
+  document.getElementById('dash-pending').innerHTML = pending.map(c=>convRow(c)).join('') || '<div class="empty-state"><p>All caught up</p></div>';
+}
+function convRow(c){
+  const pr = priorityTag[c.priority];
+  return `<div class="conv-item" onclick="openConv(${c.id})">
+    <div class="avatar">${c.initials}</div>
+    <div class="conv-meta">
+      <div class="conv-top"><span class="conv-name">${c.name}</span><span class="conv-time">${c.time}</span></div>
+      <div class="conv-prev">${c.preview}</div>
+      <div class="tag-row"><span class="tag tag-cat">${c.cat}</span><span class="tag ${pr[0]}">${pr[1]}</span></div>
+    </div>
+  </div>`;
+}
+function renderConvList(){
+  document.getElementById('conv-list').innerHTML = conversations.map(c=>convRow(c)).join('');
+}
+function renderKb(){
+  document.getElementById('kb-list').innerHTML = kbDocs.map((d,i)=>`
+    <div class="kb-item">
+      <div class="kb-ic">${iconDoc()}</div>
+      <div style="flex:1;"><div class="kb-name">${d.name}</div><div class="kb-meta">${d.meta}</div></div>
+      <button class="toggle ${d.on?'on':''}" onclick="toggleKb(${i})"><span class="knob"></span></button>
+    </div>`).join('');
+}
+function toggleKb(i){
+  kbDocs[i].on = !kbDocs[i].on;
+  renderKb();
+  toast(kbDocs[i].on ? `${kbDocs[i].name} is now active` : `${kbDocs[i].name} removed from context`);
+}
+function renderReports(){
+  const cats = [{n:"Returns",v:28,c:"var(--brand-600)"},{n:"Billing",v:24,c:"var(--teal-600)"},{n:"How-to",v:31,c:"var(--violet-600)"},{n:"Sales",v:11,c:"var(--amber-500)"},{n:"Other",v:6,c:"var(--slate-400)"}];
+  document.getElementById('cat-mix').innerHTML = cats.map(c=>`
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px;"><span>${c.n}</span><span>${c.v}%</span></div>
+      <div style="height:7px;background:var(--slate-100);border-radius:4px;overflow:hidden;"><div style="height:100%;width:${c.v*3}%;background:${c.c};border-radius:4px;"></div></div>
+    </div>`).join('');
+}
+
+function openConv(id){
+  currentConv = conversations.find(c=>c.id===id);
+  document.getElementById('detail-name').textContent = currentConv.name;
+  document.getElementById('detail-sub').textContent = currentConv.cat + ' · ' + priorityTag[currentConv.priority][1] + ' priority';
+  const pr = priorityTag[currentConv.priority], sm = sentimentTag[currentConv.sentiment];
+  const extractRows = Object.entries(currentConv.extract).map(([k,v])=>`<div class="extract-cell"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  document.getElementById('detail-body').innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>Customer message</h2><div class="tag-row"><span class="tag ${pr[0]}">${pr[1]}</span><span class="tag ${sm[0]}">${sm[1]}</span></div></div>
+      <div class="msg-card">${currentConv.message}</div>
+      <div class="panel-head" style="margin-top:6px;"><h2>AI-extracted details</h2></div>
+      <div class="extract-grid">${extractRows}</div>
+    </div>
+    <div class="panel" id="draft-panel">
+      <div id="draft-loading" class="loading-row"><div class="spinner"></div>Drafting a response grounded in your knowledge base…</div>
+      <div id="draft-content" style="display:none;">
+        <div class="panel-head"><h2>Suggested response</h2><span class="cap">AI drafted</span></div>
+        <textarea class="edit-box" id="reply-box">${currentConv.reply}</textarea>
+        <div class="cite-row" style="margin:10px 0 2px;">${currentConv.sources.map(s=>`<span class="cite-chip">${s}</span>`).join('')}</div>
+        <div class="conf-row"><span>Confidence</span><div class="conf-bar"><div class="conf-fill" style="width:${currentConv.confidence}%"></div></div><span>${currentConv.confidence}%</span></div>
+        <div class="action-row">
+          <button class="btn btn-outline" onclick="regenerate()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 12a9 9 0 11-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>
+            Regenerate
+          </button>
+          <button class="btn btn-danger-outline" onclick="escalate()">Escalate</button>
+          <button class="btn btn-primary" onclick="approveReply()">Approve &amp; send</button>
+        </div>
+      </div>
+    </div>
+  `;
+  showTab('detail', true);
+  const content = document.getElementById('draft-content');
+  const loading = document.getElementById('draft-loading');
+  content.style.display='none'; loading.style.display='flex';
+  setTimeout(()=>{ loading.style.display='none'; content.style.display='block'; }, 700);
+}
+function regenerate(){
+  const box = document.getElementById('reply-box');
+  const loading = document.getElementById('draft-loading');
+  const content = document.getElementById('draft-content');
+  content.style.display='none'; loading.style.display='flex';
+  loading.innerHTML = '<div class="spinner"></div>Regenerating with your knowledge base…';
+  setTimeout(()=>{
+    loading.style.display='none'; content.style.display='block';
+    toast('New draft generated');
+  }, 800);
+}
+function approveReply(){
+  currentConv.status = 'resolved';
+  toast('Reply approved — queued to send (demo only, nothing is actually sent)');
+  setTimeout(()=>showTab('conversations'), 500);
+}
+function escalate(){
+  toast('Escalated to a human teammate');
+  setTimeout(()=>showTab('conversations'), 500);
+}
+
+function showTab(name, skipHash){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.tabbar .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(!skipHash){
+    const map={dashboard:0,conversations:1,kb:2,reports:3};
+    const idx = map[name];
+    if(idx!==undefined){
+      document.querySelectorAll('#view-'+name+' .tabbar .tab-btn')[idx]?.classList.add('active');
+    }
+  }
+  if(name==='dashboard') renderDash();
+  if(name==='conversations') renderConvList();
+  if(name==='kb') renderKb();
+  if(name==='reports') renderReports();
+  document.getElementById('app').querySelector('.app-main').scrollTop = 0;
+}
+function openApp(){
+  document.getElementById('app').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderDash();
+}
+function closeApp(){
+  document.getElementById('app').classList.remove('open');
+  document.body.style.overflow='';
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
